@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infinite scroll skeleton loader</title>
+    <style>
+        main{
+            max-width:900px;
+            margin:auto;
+            padding:20px;
+        }
+
+        h1{
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        .card{
+            background:white;
+            padding:15px;
+            border-radius:10px;
+            margin-bottom:20px;
+            box-shadow:0 2px 8px grey;
+        }
+
+        .skeleton{
+            position:relative;
+            overflow:hidden;
+            background:lightgrey;
+            border-radius:8px;
+        }
+
+        .skeleton::after{
+            content:"";
+            position:absolute;
+            inset:0;
+            background:linear-gradient(90deg,transparent,rgba(236, 234, 234, 0.7),transparent);
+            transform:translateX(-100%);
+            animation:shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer{
+            100%{
+                transform:translateX(100%);
+            }
+        }
+
+        .image{
+            width:100%;
+            height:220px;
+        }
+
+        .title{
+            height:25px;
+            width:70%;
+            margin-top:15px;
+        }
+
+        .text{
+            height:15px;
+            width:100%;
+            margin-top:10px;
+        }
+
+        .short{
+            width:60%;
+        }
+
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Infinite Scroll Skeleton Loader</h1>
+        <section id="feed"></section>
+    </main>
+
+    <script>
+        const feed = document.getElementById("feed");
+
+        function createCard(){
+            const card = document.createElement("div");
+            card.classList.add("card");
+            card.innerHTML = `
+                <div class="skeleton image"></div>
+                <div class="skeleton title"></div>
+                <div class="skeleton text"></div>
+                <div class="skeleton text"></div>
+                <div class="skeleton text short"></div>
+            `;
+            return card;
+        }
+        function loadSkeletons(count = 5){
+            for(let i=0; i<count; i++){
+                feed.appendChild(createCard());
+            }
+        }
+        loadSkeletons();
+        window.addEventListener("scroll",()=>{
+            if(window.innerHeight + window.scrollY >=document.body.offsetHeight-100){
+                loadSkeletons();
+            }
+        });
+    </script>
+</body>
+</html>
