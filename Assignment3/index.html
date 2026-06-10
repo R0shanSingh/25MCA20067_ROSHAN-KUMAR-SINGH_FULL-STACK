@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <div id="title">
+            <h3>Product Explorer</h3>
+            <div id="search"><input  id ="search-input" type="text" placeholder="Search"><i class="fa-solid fa-magnifying-glass" onclick="handleSearch()"></i></div>
+            <div>Welcome,<br>User</div>
+        </div>
+        <nav>
+            <ul>
+                <li>Home</li>
+                <li>Products</li>
+                <li>
+                    <Select id="drop-down" name="Category" onchange="handleChange(this)">
+                    <option value="" selected>Category</option>
+                    <option value="men's clothing">Men's Clothing</option>
+                    <option value="jewelery">Jewelery</option>
+                    <option value="electronics">Electronics</option>
+                    <option value="women's clothing">Women's Clothing</option>
+                </Select>
+                </li>
+                <li>About</li>
+                <li>Contact</li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="loader">
+        <h2>Loading...</h2>
+    </main>
+
+    <main class="no-item">
+         <h2><i class="fa-regular fa-face-sad-cry"></i> Sorry! No Item Found.</h2>
+    </main>
+
+    <main class="items">
+        
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
